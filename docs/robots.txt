@@ -1,0 +1,2 @@
+Sitemap: https://seok-jun.github.io/sitemap.xml
+Sitemap: https://seok-jun.github.io/ai-agent-diary/sitemap.xml

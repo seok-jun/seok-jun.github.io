@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>seok jun의 개발 노트 | AI Agent Diary</title>
+  <meta name="description" content="풀스택 개발자 seok jun이 AI 코딩 에이전트와 일하며 배운 것들. 작업을 나누고, 레거시를 이관하고, 검증 도구의 오류를 발견한 과정을 소개합니다.">
+  <meta name="author" content="seok jun">
+  <link rel="canonical" href="https://seok-jun.github.io/">
+  <link rel="icon" href="/ai-agent-diary/assets/images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="AI Agent Diary" href="/ai-agent-diary/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="AI가 짠 코드, 어디까지 믿을까?">
+  <meta property="og:description" content="AI 코딩 에이전트와 일하는 풀스택 개발자 seok jun의 개발 노트">
+  <meta property="og:url" content="https://seok-jun.github.io/">
+  <meta property="og:image" content="https://seok-jun.github.io/ai-agent-diary/assets/images/home/debugging.webp">
+  <link rel="preload" href="/ai-agent-diary/assets/fonts/diary-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/recent.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/ai-agent-diary/">
+        <img src="/ai-agent-diary/assets/images/favicon/favicon.svg" width="37" height="40" alt="">
+        AI Agent Diary
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="#picks">추천 글</a>
+        <a href="#latest">최근 글</a>
+        <a href="/ai-agent-diary/about/">글쓴이</a>
+        <a class="github" href="https://github.com/seok-jun" aria-label="seok jun의 GitHub">
+          <svg viewBox="0 0 16 16" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.22.82 1.22.82.72 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.54.74.54 1.5v2.2c0 .21.15.45.55.38A8 8 0 0 0 8 0Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="author">seok jun <span>풀스택 개발자</span></p>
+        <h1 id="title">AI가 짠 코드,<br>어디까지 <em>믿을까?<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12Q91 -4 197 8M40 14Q123 4 181 11" fill="none" stroke="#ff7538" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+        <p class="lead">원본과 98.3% 일치한 화면에서 조회가 안 됐습니다. AI와 함께 코드를 짜고, 놓친 동작을 찾아내고, 검사 방법까지 다시 고친 이야기를 씁니다.</p>
+        <a class="read" href="/ai-agent-diary/">블로그 읽기</a>
+      </div>
+      <img src="/ai-agent-diary/assets/images/home/debugging.webp" width="1128" height="752" alt="돋보기로 노트북 위의 벌레를 살펴보는 로봇" fetchpriority="high">
+    </section>
+
+    <section id="picks" aria-labelledby="pick-heading">
+      <h2 id="pick-heading">먼저 읽어볼 글</h2>
+      <div class="picks">
+        <article>
+          <div class="topic"><i aria-hidden="true"></i>Agent SDD 개발 일지</div>
+          <h3><a href="/ai-agent-diary/series/agent-sdd/001-ai-task-grading/">오타 하나 고칠 때도 명세가 필요할까?</a></h3>
+          <p>AI에게 일을 맡길 때마다 명세를 썼더니 작은 수정에도 시간이 많이 들었습니다. 수정 범위와 실수했을 때의 영향을 기준으로 작업을 다섯 등급으로 나눴습니다.</p>
+        </article>
+        <article>
+          <div class="topic"><i aria-hidden="true"></i>레거시 이관 하네스 일지</div>
+          <h3><a href="/ai-agent-diary/series/legacy-migration-harness/004-fill-the-list/">화면만 읽고 옮기면 무엇을 놓칠까?</a></h3>
+          <p>업로드 버튼 뒤에는 중복 데이터를 건너뛰는 규칙이 숨어 있었습니다. 관리자 화면 14개의 원본을 다시 읽고 나서 이관할 동작 목록에 165줄을 더했습니다.</p>
+        </article>
+        <article>
+          <div class="topic"><i aria-hidden="true"></i>실험과 검증</div>
+          <h3><a href="/ai-agent-diary/series/legacy-migration-harness/005-query-would-not-run/">검사를 통과했는데 왜 조회가 안 될까?</a></h3>
+          <p>조회 조건 세 개가 모두 값을 고르는 순간 비어 버렸습니다. 빠진 함수 하나를 찾고 나서, 선택한 값이 서버까지 전달되는지 확인하는 절차를 추가했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="latest" aria-labelledby="latest-heading">
+      <div class="bar">
+        <h2 id="latest-heading">최근 글</h2>
+        <a class="more" href="/ai-agent-diary/#articles">전체 글 보기</a>
+      </div>
+      <ul id="posts">
+        <li><a href="/ai-agent-diary/standalone/2026-12-17-verifying-the-verifier/">검사를 통과했는데 화면이 안 돌아갔다<time datetime="2026-12-17">2026.12.17</time></a></li>
+        <li><a href="/ai-agent-diary/series/legacy-migration-harness/001-five-runs-one-screen/">같은 화면을 다섯 번 채점했더니<time datetime="2026-12-11">2026.12.11</time></a></li>
+        <li><a href="/ai-agent-diary/series/legacy-migration-harness/002-missing-from-the-list/">놓친 것은 목록에 없던 것이었다<time datetime="2026-12-11">2026.12.11</time></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <a href="/ai-agent-diary/about/">© seok jun · AI Agent Diary</a>
+    <a href="/ai-agent-diary/feed.xml" type="application/atom+xml">새 글 구독 (Atom)</a>
+    <a href="/ai-agent-diary/privacy/">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
